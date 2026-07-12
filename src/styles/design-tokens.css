@@ -1,0 +1,41 @@
+:root {
+  /* Color Palette */
+  --color-sunrise-orange: #FF6B35;
+  --color-golden-yellow: #FFB800;
+  --color-sky-blue: #00B4D8;
+  --color-deep-ocean: #072F4F;
+  --color-radiant-pink: #FF4D8B;
+  --color-cream: #FAF7F2;
+
+  /* Gradient stops */
+  --gradient-start: #FF6B35;
+  --gradient-middle: #FF4D8B;
+  --gradient-end: #FFB800;
+
+  /* Typography scale */
+  --font-size-hero: 5rem;
+  --font-size-section: 3rem;
+  --font-size-body: 1rem;
+  --font-size-caption: 0.875rem;
+
+  /* Spacing */
+  --spacing-section: 4rem;
+  --container-max: 1280px;
+
+  /* Border radius */
+  --radius-card: 16px;
+  --radius-button: 8px;
+
+  /* Transitions */
+  --transition-fast: 150ms ease;
+  --transition-normal: 300ms ease;
+  --transition-slow: 500ms ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --transition-fast: 0ms;
+    --transition-normal: 0ms;
+    --transition-slow: 0ms;
+  }
+}
