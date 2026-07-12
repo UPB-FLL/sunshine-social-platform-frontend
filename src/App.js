@@ -2,6 +2,9 @@ import "./App.css";
 import React from "react";
 import sun from "./sun.svg";
 import cloud from "./cloud.svg";
+// Add to App.js temporarily for testing
+import Button from './components/Button';
+import Navigation from './components/Navigation';
 
 const POSTS_API_URL = process.env.REACT_APP_POSTS_API_URL;
 
@@ -373,11 +376,19 @@ class App extends React.Component {
   render() {
     return (
       <div className="App">
+        <Navigation />
         <div className="App-header">
           <p>
             <img src={sun} className="App-logo" alt="sun" />
             &nbsp;Sunshine Social Media Platform
           </p>
+        </div>
+
+        {/* Temporary test buttons - will be removed */}
+        <div className="flex gap-4 justify-center mt-4">
+          <Button variant="primary">Primary Button</Button>
+          <Button variant="secondary">Secondary Button</Button>
+          <Button variant="outline">Outline Button</Button>
         </div>
 
         <div className="Container mt-3">
