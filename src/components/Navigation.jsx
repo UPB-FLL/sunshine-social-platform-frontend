@@ -18,6 +18,7 @@ const Navigation = () => {
 
   const navLinks = [
     { name: 'Services', href: '#services' },
+    { name: 'Process', href: '#process' },
     { name: 'Work', href: '#portfolio' },
     { name: 'About', href: '#about' },
   ];
