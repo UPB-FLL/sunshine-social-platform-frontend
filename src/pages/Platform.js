@@ -3,6 +3,8 @@ import sun from "../sun.svg";
 import cloud from "../cloud.svg";
 
 const POSTS_API_URL = process.env.REACT_APP_POSTS_API_URL;
+const POSTS_BACKEND_CONFIGURATION_MESSAGE =
+  "Posts backend is not configured. Set REACT_APP_POSTS_API_URL to enable the legacy social platform.";
 
 class Post extends React.Component {
   render() {
@@ -306,6 +308,14 @@ class PostForm extends React.Component {
 
   componentDidUpdate(prevProps, prevState) {
     if (this.state.opened && prevState.opened !== this.state.opened) {
+      if (!window.grecaptcha || !window.grecaptcha.render) {
+        this.setState({
+          errorMsg:
+            "Captcha is not ready. Refresh the page and try again, or contact support if the issue continues.",
+        });
+        return;
+      }
+
       window.grecaptcha.render("g-recaptcha", {
         sitekey: process.env.REACT_APP_CAPTCHA_KEY,
       });
@@ -321,7 +331,9 @@ class Platform extends React.Component {
   }
 
   componentDidMount() {
-    this.postForm.current.setSubmitSuccessCallback(this.posts.current.addPost);
+    if (this.postForm.current && this.posts.current) {
+      this.postForm.current.setSubmitSuccessCallback(this.posts.current.addPost);
+    }
   }
 
   addClouds() {
@@ -380,11 +392,19 @@ class Platform extends React.Component {
 
         <div className="Container mt-3">
           {this.addClouds()}
-          <PostForm ref={this.postForm} />
+          {POSTS_API_URL ? (
+            <>
+              <PostForm ref={this.postForm} />
 
-          <div className="Posts-container">
-            <Posts ref={this.posts} />
-          </div>
+              <div className="Posts-container">
+                <Posts ref={this.posts} />
+              </div>
+            </>
+          ) : (
+            <div className="Platform-notice" role="status">
+              {POSTS_BACKEND_CONFIGURATION_MESSAGE}
+            </div>
+          )}
         </div>
 
         <div className="App-footer"></div>
