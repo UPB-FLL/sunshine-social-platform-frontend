@@ -147,11 +147,11 @@ const Footer = () => {
             </p>
 
             <div className="footer-legal">
-              <a href="#" className="footer-legal-link">Privacy Policy</a>
+              <a href="/privacy" className="footer-legal-link">Privacy Policy</a>
               <span className="footer-legal-separator">•</span>
-              <a href="#" className="footer-legal-link">Terms of Service</a>
+              <a href="/terms" className="footer-legal-link">Terms of Service</a>
               <span className="footer-legal-separator">•</span>
-              <a href="#" className="footer-legal-link">Cookie Policy</a>
+              <a href="/cookies" className="footer-legal-link">Cookie Policy</a>
             </div>
           </div>
         </motion.div>
