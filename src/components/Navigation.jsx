@@ -20,7 +20,8 @@ const Navigation = () => {
     { name: 'Services', href: '#services' },
     { name: 'Process', href: '#process' },
     { name: 'Work', href: '#portfolio' },
-    { name: 'About', href: '#about' },
+    { name: 'Pricing', href: '#pricing' },
+    { name: 'FAQ', href: '#faq' },
   ];
 
   const scrollToSection = (e, href) => {
