@@ -8,6 +8,9 @@ import Navigation from './components/Navigation';
 import Hero from './components/Hero';
 import Services from './components/Services';
 import Portfolio from './components/Portfolio';
+import About from './components/About';
+import Contact from './components/Contact';
+import Footer from './components/Footer';
 
 const POSTS_API_URL = process.env.REACT_APP_POSTS_API_URL;
 
@@ -382,7 +385,10 @@ class App extends React.Component {
         <Navigation />
         <Hero />
         <Services />
+        <About />
         <Portfolio />
+        <Contact />
+        <Footer />
 
         {/* Legacy Platform Section - can be removed/moved */}
         <div className="App-header">
